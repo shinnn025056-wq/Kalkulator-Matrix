@@ -1,0 +1,855 @@
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   BODY
+========================================== */
+
+body {
+
+    margin: 0;
+
+    padding: 30px 15px;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    min-height: 100vh;
+
+    color: #12304a;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf7ff,
+            #ffffff,
+            #d9f0ff,
+            #f8fcff
+        );
+
+    position: relative;
+
+    overflow-x: hidden;
+}
+
+
+/* ==========================================
+   GELEMBUNG LAUT
+========================================== */
+
+.ocean-bubble {
+
+    position: fixed;
+
+    color: #1976a8;
+
+    opacity: 0.15;
+
+    font-size: 70px;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+.bubble-1 {
+
+    left: 3%;
+
+    bottom: 15%;
+
+}
+
+
+.bubble-2 {
+
+    right: 5%;
+
+    top: 20%;
+
+    font-size: 100px;
+
+}
+
+
+.bubble-3 {
+
+    left: 8%;
+
+    top: 5%;
+
+    font-size: 45px;
+
+}
+
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.container {
+
+    width: 100%;
+
+    max-width: 950px;
+
+    margin: auto;
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    padding: 35px 25px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #075985,
+            #0284c7,
+            #0ea5e9
+        );
+
+    border-radius: 22px;
+
+    border: 4px solid #082f49;
+
+    box-shadow:
+        0 7px 0 #082f49,
+        0 15px 30px
+        rgba(8, 47, 73, 0.25);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.header::before {
+
+    content: "⚓";
+
+    position: absolute;
+
+    left: -15px;
+
+    top: -40px;
+
+    font-size: 150px;
+
+    opacity: 0.08;
+
+    transform: rotate(-15deg);
+
+}
+
+
+.header::after {
+
+    content: "☠";
+
+    position: absolute;
+
+    right: -10px;
+
+    bottom: -65px;
+
+    font-size: 160px;
+
+    opacity: 0.08;
+
+}
+
+
+.pirate-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.header h1 {
+
+    margin: 0 0 12px;
+
+    font-size: 34px;
+
+    text-shadow:
+        3px 3px 0 #082f49;
+
+}
+
+
+.header p {
+
+    margin: 0;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+}
+
+
+.subtitle {
+
+    margin-top: 15px;
+
+    font-size: 15px;
+
+    color: #dff6ff;
+
+}
+
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card {
+
+    background: white;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    border-radius: 16px;
+
+    border: 3px solid #0c4a6e;
+
+    box-shadow:
+        0 5px 0 #0c4a6e,
+        0 10px 20px
+        rgba(8, 47, 73, 0.10);
+}
+
+
+/* ==========================================
+   JUDUL
+========================================== */
+
+.card h2 {
+
+    margin-top: 0;
+
+    text-align: center;
+
+    color: #075985;
+
+    font-size: 22px;
+
+    padding-bottom: 12px;
+
+    border-bottom:
+        3px solid #38bdf8;
+
+}
+
+
+/* ==========================================
+   PENGATURAN
+========================================== */
+
+.pengaturan {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 40px;
+
+    flex-wrap: wrap;
+
+    margin: 25px 0;
+
+}
+
+
+.input-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+.input-group label {
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+
+    color: #164e63;
+
+}
+
+
+.input-group input {
+
+    width: 120px;
+
+    padding: 12px;
+
+    border: 3px solid #0c4a6e;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #12304a;
+
+    background: #f5fbff;
+
+}
+
+
+.input-group input:focus {
+
+    outline: none;
+
+    border-color: #0284c7;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(14, 165, 233, 0.15);
+
+}
+
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.button-group {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-top: 20px;
+
+}
+
+
+.btn {
+
+    border: 3px solid #082f49;
+
+    border-radius: 9px;
+
+    padding: 13px 20px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    box-shadow:
+        0 4px 0 #082f49;
+
+}
+
+
+.btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 6px 0 #082f49;
+
+}
+
+
+.btn:active {
+
+    transform:
+        translateY(3px);
+
+    box-shadow:
+        0 1px 0 #082f49;
+
+}
+
+
+.btn-primary {
+
+    background: #0ea5e9;
+
+    color: white;
+
+}
+
+
+.btn-primary:hover {
+
+    background: #0284c7;
+
+}
+
+
+.btn-success {
+
+    background: #0369a1;
+
+    color: white;
+
+}
+
+
+.btn-success:hover {
+
+    background: #075985;
+
+}
+
+
+.btn-danger {
+
+    background: #e0f2fe;
+
+    color: #0c4a6e;
+
+}
+
+
+.btn-danger:hover {
+
+    background: #bae6fd;
+
+}
+
+
+/* ==========================================
+   PESAN
+========================================== */
+
+#pesan {
+
+    text-align: center;
+
+    margin: 20px 0;
+
+    min-height: 25px;
+
+    font-weight: bold;
+
+}
+
+
+.pesan-sukses {
+
+    color: #0369a1;
+
+}
+
+
+.pesan-error {
+
+    color: #dc2626;
+
+}
+
+
+/* ==========================================
+   MATRIKS INPUT
+========================================== */
+
+#matriks {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    text-align: center;
+
+    padding: 10px;
+
+}
+
+
+.baris-matriks {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+.input-matriks {
+
+    width: 70px;
+
+    height: 48px;
+
+    margin: 5px;
+
+    border: 3px solid #0c4a6e;
+
+    border-radius: 7px;
+
+    background: #f8fdff;
+
+    text-align: center;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #12304a;
+
+}
+
+
+.input-matriks:focus {
+
+    outline: none;
+
+    border-color: #0284c7;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(14, 165, 233, 0.15);
+
+}
+
+
+/* ==========================================
+   HASIL
+========================================== */
+
+#hasil {
+
+    overflow-x: auto;
+
+    text-align: center;
+
+}
+
+
+#hasil h3 {
+
+    color: #075985;
+
+    margin-top: 25px;
+
+    margin-bottom: 10px;
+
+    font-size: 20px;
+
+}
+
+
+/* ==========================================
+   TABEL HASIL
+========================================== */
+
+.tabel-hasil {
+
+    margin: 20px auto;
+
+    border-collapse: collapse;
+
+}
+
+
+.tabel-hasil td {
+
+    border: 3px solid #0c4a6e;
+
+    padding: 12px 20px;
+
+    min-width: 70px;
+
+    height: 60px;
+
+    background: #f8fdff;
+
+    color: #12304a;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+}
+
+
+/* WARNA BARIS PERTAMA */
+
+.tabel-hasil tr:first-child td {
+
+    background: #e0f2fe;
+
+}
+
+
+/* ==========================================
+   PEMBATAS TENGAH [ A | I ]
+========================================== */
+
+.tabel-hasil td.pembatas-tengah {
+
+    border-left: 7px solid #082f49;
+
+    box-shadow:
+        inset 4px 0 0 #38bdf8;
+
+}
+
+
+/* ==========================================
+   PECAHAN
+========================================== */
+
+.pecahan {
+
+    display: inline-flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    vertical-align: middle;
+
+    line-height: 1;
+
+    min-width: 30px;
+
+}
+
+
+.pembilang {
+
+    padding:
+        2px 5px 4px 5px;
+
+}
+
+
+.garis-pecahan {
+
+    width: 100%;
+
+    border-top: 2px solid #12304a;
+
+}
+
+
+.penyebut {
+
+    padding:
+        4px 5px 2px 5px;
+
+}
+
+
+/* ==========================================
+   INFO INVERS
+========================================== */
+
+.info-invers {
+
+    max-width: 700px;
+
+    margin: 15px auto;
+
+    padding: 15px;
+
+    border-left: 6px solid #0284c7;
+
+    background: #e0f2fe;
+
+    border-radius: 8px;
+
+    text-align: left;
+
+    line-height: 1.6;
+
+}
+
+
+.info-invers strong {
+
+    color: #075985;
+
+}
+
+
+/* ==========================================
+   KOSONG
+========================================== */
+
+.kosong {
+
+    text-align: center;
+
+    padding: 25px;
+
+    color: #64748b;
+
+    background: #f8fafc;
+
+    border-radius: 10px;
+
+    border: 2px dashed #7dd3fc;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    color: #164e63;
+
+    font-size: 14px;
+
+}
+
+
+.footer-icons {
+
+    font-size: 27px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding:
+            15px 10px;
+
+    }
+
+
+    .header {
+
+        padding:
+            25px 15px;
+
+    }
+
+
+    .header h1 {
+
+        font-size: 26px;
+
+    }
+
+
+    .card {
+
+        padding:
+            18px 12px;
+
+    }
+
+
+    .button-group {
+
+        flex-direction: column;
+
+    }
+
+
+    .btn {
+
+        width: 100%;
+
+    }
+
+
+    .input-matriks {
+
+        width: 55px;
+
+        height: 42px;
+
+        margin: 3px;
+
+    }
+
+
+    .tabel-hasil td {
+
+        padding:
+            9px 13px;
+
+        min-width: 55px;
+
+    }
+
+
+    .tabel-hasil td.pembatas-tengah {
+
+        border-left: 5px solid #082f49;
+
+        box-shadow:
+            inset 3px 0 0 #38bdf8;
+
+    }
+
+}
