@@ -1,183 +1,47 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>⚓ Pirate Gauss-Jordan</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pirate Gauss-Jordan: kalkulator RREF, rank matriks, sistem persamaan linear, dan invers matriks.">
+  <title>⚓ Pirate Gauss-Jordan</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="ocean-bubble bubble-1">○</div><div class="ocean-bubble bubble-2">○</div><div class="ocean-bubble bubble-3">○</div>
+  <main class="container">
+    <header class="header">
+      <div class="pirate-icon">🏴‍☠️</div>
+      <h1>⚓ Pirate Gauss-Jordan</h1>
+      <p>Kalkulator Matriks dengan Metode Gauss-Jordan</p>
+      <div class="subtitle">🌊 Berlayar Menembus Lautan Matriks 🌊</div>
+    </header>
 
-    <div class="ocean-bubble bubble-1">○</div>
-    <div class="ocean-bubble bubble-2">○</div>
-    <div class="ocean-bubble bubble-3">○</div>
-
-    <div class="container">
-
-        <!-- HEADER -->
-        <div class="header">
-
-            <div class="pirate-icon">
-                🏴‍☠️
-            </div>
-
-            <h1>
-                ⚓ Pirate Gauss-Jordan
-            </h1>
-
-            <p>
-                Kalkulator Matriks dengan Metode Gauss-Jordan
-            </p>
-
-            <div class="subtitle">
-                🌊 Berlayar Menembus Lautan Matriks 🌊
-            </div>
-
+    <section class="card">
+      <h2>⚓ Pengaturan Matriks</h2>
+      <div class="settings-grid">
+        <div class="input-group"><label for="baris">Jumlah Baris (1–100)</label><input type="number" id="baris" min="1" max="100" value="3"></div>
+        <div class="input-group"><label for="kolom">Jumlah Kolom (1–100)</label><input type="number" id="kolom" min="1" max="100" value="3"></div>
+        <div class="input-group mode-group"><label for="mode">Mode perhitungan</label>
+          <select id="mode"><option value="rref">RREF matriks</option><option value="system">Sistem persamaan (kolom terakhir = konstanta)</option><option value="inverse">Cari invers (matriks persegi)</option></select>
+        <small id="modeHelp">Ubah matriks ke Reduced Row Echelon Form.</small>
         </div>
+      </div>
+      <div class="button-group">
+        <button id="btnBuat" class="btn btn-primary">⚓ Buat / Ubah Matriks</button>
+        <button id="btnHitung" class="btn btn-success">🧭 Hitung RREF</button>
+        <button id="btnReset" class="btn btn-danger">🔄 Reset</button>
+      </div>
+      <div class="utility-row"><button id="btnIsiNol" class="btn btn-light">Isi semua dengan 0</button><button id="btnPaste" class="btn btn-light">Paste dari Excel</button><button id="btnCopy" class="btn btn-light" disabled>Copy hasil</button></div>
+      <p class="hint">Ukuran maksimum 100 × 100. Saat mengubah ukuran, nilai pada sel yang masih ada dipertahankan.</p>
+    </section>
 
-
-        <!-- PENGATURAN -->
-        <div class="card">
-
-            <h2>⚓ Pengaturan Matriks</h2>
-
-            <div class="pengaturan">
-
-                <div class="input-group">
-
-                    <label for="baris">
-                        Jumlah Baris
-                    </label>
-
-                    <input
-                        type="number"
-                        id="baris"
-                        min="1"
-                        max="10"
-                        value="2"
-                    >
-
-                </div>
-
-
-                <div class="input-group">
-
-                    <label for="kolom">
-                        Jumlah Kolom
-                    </label>
-
-                    <input
-                        type="number"
-                        id="kolom"
-                        min="1"
-                        max="10"
-                        value="4"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <div class="button-group">
-
-                <button
-                    id="btnBuat"
-                    class="btn btn-primary"
-                >
-                    ⚓ Buat Matriks
-                </button>
-
-
-                <button
-                    id="btnHitung"
-                    class="btn btn-success"
-                >
-                    🧭 Hitung Gauss-Jordan
-                </button>
-
-
-                <button
-                    id="btnReset"
-                    class="btn btn-danger"
-                >
-                    🔄 Reset
-                </button>
-
-            </div>
-
-        </div>
-
-
-        <!-- PESAN -->
-        <div id="pesan"></div>
-
-
-        <!-- INPUT MATRIKS -->
-        <div class="card">
-
-            <h2>🗺️ Matriks Input</h2>
-
-            <div id="matriks">
-
-                <div class="kosong">
-
-                    Tentukan ukuran matriks,
-                    kemudian klik
-                    <b>"Buat Matriks"</b>.
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- HASIL -->
-        <div class="card">
-
-            <h2>🌊 Hasil Perhitungan</h2>
-
-            <div id="hasil">
-
-                <div class="kosong">
-
-                    Hasil Gauss-Jordan
-                    akan muncul di sini.
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- FOOTER -->
-        <div class="footer">
-
-            <div class="footer-icons">
-                ⚓ ☠️ 🌊 ☠️ ⚓
-            </div>
-
-            <p>
-                Pirate Gauss-Jordan
-            </p>
-
-            <p>
-                Mata Kuliah Aljabar
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <script src="script.js"></script>
-
+    <div id="pesan" role="status" aria-live="polite"></div>
+    <section class="card"><h2>🗺️ Matriks Input</h2><div id="matriks"><div class="kosong">Tentukan ukuran matriks, kemudian klik <b>“Buat / Ubah Matriks”</b>.</div></div></section>
+    <section class="card"><h2>🌊 Hasil Perhitungan</h2><div id="hasil"><div class="kosong">Hasil RREF akan muncul di sini.</div></div></section>
+    <section class="card" id="stepsCard"><h2>📜 Langkah Operasi Baris</h2><div id="steps"><div class="kosong">Langkah operasi akan ditampilkan setelah perhitungan.</div></div></section>
+    <footer class="footer"><div class="footer-icons">⚓ ☠️ 🌊 ☠️ ⚓</div><p>Pirate Gauss-Jordan</p><p>Mata Kuliah Aljabar</p></footer>
+  </main>
+  <script src="script.js"></script>
 </body>
-
 </html>
