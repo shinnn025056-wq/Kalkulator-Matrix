@@ -4,7 +4,7 @@ Kalkulator matriks berbasis browser tanpa framework/library eksternal.
 
 ## Fitur
 - RREF (Reduced Row Echelon Form) dengan partial pivoting.
-- Ukuran matriks fleksibel 1–100 baris dan 1–100 kolom.
+- Ukuran matriks fleksibel 1–1000 baris dan 1–1000 kolom.
 - Rank dan indeks kolom pivot.
 - Log operasi baris: tukar baris, normalisasi pivot, eliminasi.
 - Mode sistem persamaan linear (kolom terakhir adalah konstanta): identifikasi solusi tunggal, tak hingga, atau tidak ada solusi.

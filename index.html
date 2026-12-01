@@ -20,8 +20,8 @@
     <section class="card">
       <h2>⚓ Pengaturan Matriks</h2>
       <div class="settings-grid">
-        <div class="input-group"><label for="baris">Jumlah Baris (1–100)</label><input type="number" id="baris" min="1" max="100" value="3"></div>
-        <div class="input-group"><label for="kolom">Jumlah Kolom (1–100)</label><input type="number" id="kolom" min="1" max="100" value="3"></div>
+        <div class="input-group"><label for="baris">Jumlah Baris (1–1000)</label><input type="number" id="baris" min="1" max="1000" value="3"></div>
+        <div class="input-group"><label for="kolom">Jumlah Kolom (1–1000)</label><input type="number" id="kolom" min="1" max="1000" value="3"></div>
         <div class="input-group mode-group"><label for="mode">Mode perhitungan</label>
           <select id="mode"><option value="rref">RREF matriks</option><option value="system">Sistem persamaan (kolom terakhir = konstanta)</option><option value="inverse">Cari invers (matriks persegi)</option></select>
         <small id="modeHelp">Ubah matriks ke Reduced Row Echelon Form.</small>
@@ -33,7 +33,7 @@
         <button id="btnReset" class="btn btn-danger">🔄 Reset</button>
       </div>
       <div class="utility-row"><button id="btnIsiNol" class="btn btn-light">Isi semua dengan 0</button><button id="btnPaste" class="btn btn-light">Paste dari Excel</button><button id="btnCopy" class="btn btn-light" disabled>Copy hasil</button></div>
-      <p class="hint">Ukuran maksimum 100 × 100. Saat mengubah ukuran, nilai pada sel yang masih ada dipertahankan.</p>
+      <p class="hint">Ukuran maksimum aplikasi: 1000 × 1000. Matriks hingga 2.500 elemen ditampilkan sebagai input sel; matriks lebih besar menggunakan editor teks tab-delimited agar browser tidak membuat jutaan elemen input. Perhitungan matriks besar berjalan di Web Worker supaya antarmuka tetap responsif. Performa bergantung perangkat; matriks padat 1000 × 1000 dapat memerlukan waktu sangat lama karena kompleksitas algoritma.</p>
     </section>
 
     <div id="pesan" role="status" aria-live="polite"></div>
