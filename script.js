@@ -128,6 +128,14 @@ async function hitungGaussJordan() {
     $('steps').innerHTML=renderSteps(result.steps, input.length, input[0].length);
     $('btnCopy').disabled=false;
     lastResult={matrix:result.matrix,mode,input,rank:result.rank,pivotColumns:result.pivotColumns};
+    // Tracking perhitungan berhasil
+if (window.goatcounter) {
+    window.goatcounter.count({
+        path: 'hitung-rref',
+        title: 'Kalkulator digunakan',
+        event: true
+    });
+}
     showMessage(`Selesai. Rank ${result.rank}. ${result.note||''}`,'success');
   } catch(err) {showMessage(err.message||'Perhitungan gagal.','error');}
   finally {calculating=false;$('btnHitung').disabled=false;}
